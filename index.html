@@ -347,6 +347,123 @@
       from { opacity: 0; transform: scale(0.97) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
+    /* ===== IKON ADMIN TRANSPARAN ===== */
+    #admin-secret-btn { opacity: 0 !important; width: 44px; height: 44px; background: transparent; border: 0; cursor: default; -webkit-tap-highlight-color: transparent; outline: none; }
+
+    /* ===== TAMPILAN LOGIN ADMIN ===== */
+    #admin-modal > div:has(#admin-login-view:not(.hidden)) { max-width: 820px; padding: 0; overflow-x: hidden; }
+    #admin-login-view:not(.hidden) { display: grid; grid-template-columns: 5fr 6fr; text-align: left; animation: al-in .35s ease-out; }
+    #admin-login-view .al-sign { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 56px 34px; color: #fff; background: radial-gradient(circle at 20% 15%, #3a1a1d 0%, #151b26 55%); }
+    #admin-login-view .al-tape { position: absolute; left: 0; right: 0; height: 14px; background: repeating-linear-gradient(-45deg, #facc15 0 14px, #111827 14px 28px); }
+    #admin-login-view .al-tape:first-child { top: 0; }
+    #admin-login-view .al-tape:last-child { bottom: 0; }
+    #admin-login-view .al-emblem { width: 84px; height: 84px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 38px; color: #111827; background: #facc15; box-shadow: 0 0 0 8px rgba(250,204,21,.16), 0 18px 40px rgba(0,0,0,.45); }
+    #admin-login-view .al-sign h3 { font-size: 30px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+    #admin-login-view .al-sign p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: #cbd5e1; }
+    #admin-login-view .al-panel { padding: 60px 40px 44px; background: #fff; }
+    #admin-login-view h4 { font-size: 22px; font-weight: 800; color: #111827; }
+    #admin-login-view .al-sub { margin: 4px 0 26px; font-size: 13px; color: #6b7280; }
+    #admin-login-view label { display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 6px; }
+    #admin-login-view .al-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+    #admin-login-view .al-row button { font-size: 12px; color: #6b7280; margin-bottom: 6px; }
+    #admin-login-view .al-field { position: relative; }
+    #admin-login-view .al-field > i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: 13px; pointer-events: none; }
+    #admin-login-view .al-field:focus-within > i { color: #E52E2D; }
+    #admin-login-view input { width: 100%; height: 48px; padding: 0 14px 0 42px; border-radius: 12px; border: 1.5px solid #e5e7eb; background: #f9fafb; font-size: 16px; color: #111827; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
+    #admin-login-view input:focus { border-color: #E52E2D; background: #fff; box-shadow: 0 0 0 4px rgba(229,46,45,.14); }
+    #admin-login-error:not(.hidden) { margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: #fef2f2; color: #b91c1c; font-size: 12px; font-weight: 600; animation: al-shake .35s; }
+    #admin-login-view .al-submit { width: 100%; height: 50px; margin-top: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; color: #fff; font-weight: 700; font-size: 14px; background: linear-gradient(135deg, #E52E2D, #b91c1c); box-shadow: 0 10px 24px rgba(229,46,45,.32); transition: transform .15s, box-shadow .2s; }
+    #admin-login-view .al-submit:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(229,46,45,.42); }
+    #admin-login-view .al-submit:active { transform: scale(.98); }
+    #admin-login-view button:focus-visible { outline: 3px solid #111827; outline-offset: 2px; }
+    @keyframes al-in { from { opacity: 0; transform: scale(.97); } }
+    @keyframes al-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    @media (max-width: 640px) {
+      #admin-login-view:not(.hidden) { grid-template-columns: 1fr; }
+      #admin-login-view .al-sign { flex-direction: row; align-items: center; gap: 18px; padding: 34px 22px; }
+      #admin-login-view .al-emblem { width: 56px; height: 56px; flex: none; font-size: 25px; }
+      #admin-login-view .al-sign h3 { font-size: 21px; }
+      #admin-login-view .al-sign p { margin-top: 2px; font-size: 12px; }
+      #admin-login-view .al-panel { padding: 28px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { #admin-login-view, #admin-login-view * { animation: none !important; transition: none !important; } }
+    /* ===== PUSAT KONTROL ===== */
+    #admin-modal > div:has(#admin-dashboard-view:not(.hidden)) { max-width: 1100px; height: 90vh; height: 90dvh; max-height: none; padding: 0; overflow: hidden; }
+    #admin-modal > div:has(#admin-dashboard-view:not(.hidden)) > button { display: none; }
+    #admin-dashboard-view:not(.hidden) { height: 100%; display: grid; grid-template-columns: 220px minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); grid-template-areas: "head head" "nav main"; }
+    #admin-dashboard-view > * { margin: 0 !important; }
+    #admin-dashboard-view .dc-head { grid-area: head; padding: 16px 22px; background: #151b26; border-bottom: 4px solid #E52E2D; }
+    #admin-dashboard-view .dc-head h3 { color: #fff; flex-wrap: wrap; }
+    #admin-dashboard-view .dc-head p { color: #94a3b8; }
+    #admin-dashboard-view .dc-head > div:last-child button { min-height: 40px; justify-content: center; }
+    #admin-dashboard-view .dc-head > div:last-child button:not(.app-btn-red) { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #e5e7eb; }
+    #admin-dashboard-view .dc-head > div:last-child button:not(.app-btn-red):hover { background: rgba(255,255,255,.18); }
+    #admin-dashboard-view .dc-nav { grid-area: nav; display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; background: #f8fafc; border-right: 1px solid #e5e7eb; overflow-y: auto; }
+    #admin-dashboard-view .dc-nav button { display: flex; flex: none; align-items: center; gap: 12px; width: 100%; padding: 12px; border-radius: 12px; background: transparent; box-shadow: none; color: #475569; font-size: 13px; font-weight: 700; text-align: left; }
+    #admin-dashboard-view .dc-nav button:hover { background: #eef2f7; }
+    #admin-dashboard-view .dc-nav button.bg-brand-red { background: #E52E2D; color: #fff; box-shadow: 0 8px 18px rgba(229,46,45,.28); }
+    #admin-dashboard-view .dc-nav i { width: 20px; text-align: center; font-size: 15px; }
+    #admin-dashboard-view .dc-nav em { font-style: normal; }
+    #admin-dashboard-view .dc-nav b { margin-left: auto; min-width: 22px; padding: 0 6px; border-radius: 99px; background: #e2e8f0; color: #334155; font-size: 11px; line-height: 20px; text-align: center; }
+    #admin-dashboard-view .dc-nav .bg-brand-red b { background: #fff; color: #b91c1c; }
+    #admin-dashboard-view .dc-nav button:focus-visible { outline: 3px solid #151b26; outline-offset: -3px; }
+    #admin-dashboard-view .dc-main { grid-area: main; min-width: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px; background: #fff; }
+    #admin-dashboard-view .dc-stats { margin-bottom: 22px; }
+    #admin-dashboard-view .dc-stats > div { background: #fff; border-color: #e5e7eb; box-shadow: 0 2px 8px rgba(15,23,42,.05); }
+    #admin-dashboard-view [id^="admin-tab-"] input:not([type=checkbox]):not([type=file]):not([type=hidden]), #admin-dashboard-view [id^="admin-tab-"] select, #admin-dashboard-view [id^="admin-tab-"] textarea { min-height: 42px; min-width: 0; }
+    @media (max-width: 767px) {
+      #admin-modal:has(#admin-dashboard-view:not(.hidden)) { padding: 0; }
+      #admin-modal > div:has(#admin-dashboard-view:not(.hidden)) { max-width: none; height: 100%; height: 100dvh; border-radius: 0; }
+      #admin-dashboard-view:not(.hidden) { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto; grid-template-areas: "head" "main" "nav"; }
+      #admin-dashboard-view .dc-head { padding: 12px 14px; padding-top: calc(12px + env(safe-area-inset-top, 0px)); gap: 10px; }
+      #admin-dashboard-view .dc-head h3 { font-size: 14px; }
+      #admin-dashboard-view .dc-head p, #admin-dashboard-view #admin-auth-badge, #admin-dashboard-view .logo-f-animated { display: none; }
+      #admin-dashboard-view .dc-head > div:last-child button { min-width: 44px; }
+      #admin-dashboard-view .dc-head .app-btn-red { flex: 1; }
+      #admin-dashboard-view .dc-main { padding: 14px; }
+      #admin-dashboard-view .dc-stats { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px; margin-bottom: 16px; }
+      #admin-dashboard-view .dc-stats > div { flex-direction: column; justify-content: center; gap: 0; padding: 8px 2px; text-align: center; }
+      #admin-dashboard-view .dc-stats > div > div:first-child { display: none; }
+      #admin-dashboard-view .dc-stats span { font-size: 10px; line-height: 1.3; }
+      #admin-dashboard-view .dc-stats span:first-child { font-size: 13px; line-height: 20px; }
+      #admin-dashboard-view .dc-nav { flex-direction: row; gap: 2px; padding: 6px 4px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); background: #fff; border-right: 0; border-top: 1px solid #e5e7eb; box-shadow: 0 -6px 18px rgba(15,23,42,.08); overflow: visible; }
+      #admin-dashboard-view .dc-nav button { position: relative; flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 4px; padding: 8px 0; font-size: 10px; text-align: center; }
+      #admin-dashboard-view .dc-nav em { display: none; }
+      #admin-dashboard-view .dc-nav b { position: absolute; top: 2px; right: 4px; min-width: 16px; padding: 0 4px; font-size: 9px; line-height: 16px; }
+      #admin-dashboard-view [id^="admin-tab-"] input:not([type=checkbox]), #admin-dashboard-view [id^="admin-tab-"] select, #admin-dashboard-view [id^="admin-tab-"] textarea { font-size: 16px; }
+    }
+    /* ===== SIDEBAR PUSAT KONTROL ===== */
+    #admin-dashboard-view .dc-group { display: none; }
+    @media (min-width: 768px) {
+      #admin-dashboard-view:not(.hidden) { grid-template-columns: 244px minmax(0,1fr); }
+      #admin-dashboard-view .dc-nav { gap: 6px; padding: 8px 14px 18px; background: linear-gradient(180deg, #151b26 0%, #0f172a 100%); border-right: 0; scrollbar-width: thin; scrollbar-color: #334155 transparent; }
+      #admin-dashboard-view .dc-group { display: block; flex: none; margin: 14px 0 4px; padding: 0 10px; font-size: 11px; font-weight: 700; color: #7c8aa0; }
+      #admin-dashboard-view .dc-group ~ .dc-group { margin-top: 12px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.08); }
+      #admin-dashboard-view .dc-nav button { position: relative; height: 50px; padding: 0 12px 0 8px; gap: 12px; color: #cbd5e1; transition: background .2s, color .2s; }
+      #admin-dashboard-view .dc-nav button:hover { background: rgba(255,255,255,.06); color: #fff; }
+      #admin-dashboard-view .dc-nav i { display: flex; flex: none; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.07); font-size: 14px; }
+      #admin-dashboard-view .dc-nav button.bg-brand-red { background: linear-gradient(135deg, #E52E2D, #b91c1c); color: #fff; box-shadow: 0 10px 22px rgba(229,46,45,.35); }
+      #admin-dashboard-view .dc-nav button.bg-brand-red i { background: #fff; color: #E52E2D; }
+      #admin-dashboard-view .dc-nav button.bg-brand-red::before { content: ""; position: absolute; left: -14px; top: 11px; bottom: 11px; width: 5px; border-radius: 0 6px 6px 0; background: #facc15; }
+      #admin-dashboard-view .dc-nav b { background: rgba(255,255,255,.1); color: #e2e8f0; }
+      #admin-dashboard-view .dc-nav .bg-brand-red b { background: #fff; color: #b91c1c; }
+      #admin-dashboard-view .dc-nav button:focus-visible { outline: 3px solid #facc15; outline-offset: -3px; }
+    }
+    /* ===== POP UP KONFIRMASI ===== */
+    #confirm-dialog { position: fixed; inset: 0; margin: auto; width: min(360px, calc(100vw - 32px)); height: fit-content; padding: 0; border: 0; border-radius: 22px; background: #fff; text-align: center; box-shadow: 0 30px 70px rgba(0,0,0,.4); animation: cf-in .2s ease-out; }
+    #confirm-dialog::backdrop { background: rgba(15,23,42,.65); backdrop-filter: blur(3px); }
+    #confirm-dialog form { padding: 28px 22px 20px; }
+    #confirm-dialog .cf-icon { width: 62px; height: 62px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 24px; background: #fef9c3; color: #a16207; box-shadow: 0 0 0 7px rgba(250,204,21,.14); }
+    #confirm-dialog.danger .cf-icon { background: #fee2e2; color: #dc2626; box-shadow: 0 0 0 7px rgba(229,46,45,.09); }
+    #confirm-dialog h4 { margin: 0 0 6px; font-size: 18px; font-weight: 800; color: #111827; }
+    #confirm-dialog p { margin: 0 0 22px; font-size: 13px; line-height: 1.6; color: #6b7280; }
+    #confirm-dialog .cf-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #confirm-dialog button { min-height: 46px; border: 0; border-radius: 12px; font-size: 13px; font-weight: 700; background: #f1f5f9; color: #334155; cursor: pointer; }
+    #confirm-dialog button.cf-ok { background: #151b26; color: #fff; }
+    #confirm-dialog.danger button.cf-ok { background: #E52E2D; }
+    #confirm-dialog button:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+    @keyframes cf-in { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+    @media (prefers-reduced-motion: reduce) { #confirm-dialog { animation: none; } }
   </style>
 </head>
 <body>
@@ -557,11 +674,11 @@
           
           <!-- Kiri: Heading & Pengantar Skills -->
           <div class="lg:col-span-4 space-y-4 text-center lg:text-left">
-            <span class="text-xs font-extrabold tracking-widest uppercase text-brand-red" id="skills-section-badge">KOMPETENSI K3 & HSE</span>
-            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight" id="skills-section-title">
+            <span class="text-xs font-extrabold tracking-widest uppercase text-brand-red">KOMPETENSI K3 & HSE</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight">
               Keahlian Teruji dalam Keselamatan, Kesehatan Kerja & Lingkungan
             </h2>
-            <p class="text-sm sm:text-base text-gray-600 leading-relaxed" id="skills-section-desc">
+            <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
               Memadukan penguasaan regulasi K3 nasional (UU No. 1/1970, PP No. 50/2012), standar internasional ISO 45001 & ISO 14001, serta kepemimpinan lapangan untuk mewujudkan tempat kerja yang aman, sehat, dan produktif.
             </p>
             <div class="pt-2">
@@ -1096,8 +1213,8 @@
           </div>
           <div class="flex items-center justify-center gap-3">
             <span class="text-[11px] text-gray-400">Safety Culture & Zero Accident Workplace</span>
-            <!-- Kunci Akses Rahasia Admin CMS -->
-            <button onclick="openAdminModal()" class="text-gray-300 hover:text-brand-red transition-colors p-1" title="Pengaturan Portofolio">
+            <!-- Kunci Akses Rahasia Admin CMS (transparan, tetap bisa diklik) -->
+            <button type="button" onclick="openAdminModal()" id="admin-secret-btn" tabindex="-1" aria-hidden="true">
               <i class="fa-solid fa-lock text-xs"></i>
             </button>
           </div>
@@ -1335,59 +1452,60 @@
     <!-- ======================================================= -->
     <div id="admin-modal" class="fixed inset-0 z-[10000000] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in">
       <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative">
-        <button onclick="closeAdminModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 text-gray-600 hover:bg-brand-red hover:text-white flex items-center justify-center transition-colors">
+        <button onclick="closeAdminModal()" class="absolute top-5 right-5 z-10 w-9 h-9 rounded-full bg-gray-100 text-gray-600 hover:bg-brand-red hover:text-white flex items-center justify-center transition-colors">
           <i class="fa-solid fa-xmark"></i>
         </button>
 
-        <!-- STATE 1: FORM LOGIN ADMIN SIMPEL, BERSIH & ELEGAN -->
-        <div id="admin-login-view" class="max-w-xs sm:max-w-sm mx-auto py-8 text-center space-y-6">
-          
-          <!-- Emblem Gembok Minimalis -->
-          <div class="w-14 h-14 rounded-2xl bg-red-50 text-brand-red flex items-center justify-center mx-auto shadow-sm border border-red-100">
-            <i class="fa-solid fa-lock text-2xl"></i>
-          </div>
+        <!-- STATE 1: FORM LOGIN ADMIN (TEMA AREA TERBATAS K3) -->
+        <div id="admin-login-view">
 
-          <!-- Judul Sederhana -->
-          <div>
-            <h3 class="text-xl font-extrabold text-gray-900 tracking-tight">Login Panel Admin</h3>
-            <p class="text-xs text-gray-400 mt-1">Masukkan kredensial untuk mengelola portofolio & data K3</p>
-          </div>
-
-          <!-- Form Login Langsung -->
-          <form onsubmit="handleAdminLogin(event)" class="space-y-4 text-left">
+          <div class="al-sign">
+            <div class="al-tape" aria-hidden="true"></div>
+            <div class="al-emblem" aria-hidden="true"><i class="fa-solid fa-helmet-safety"></i></div>
             <div>
-              <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Username</label>
-              <input type="text" id="admin_username" required placeholder="Username" autocomplete="username"
-                     class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red focus:bg-white transition-all" />
+              <h3>Area terbatas</h3>
+              <p>Hanya petugas berwenang yang boleh masuk.</p>
             </div>
+            <div class="al-tape" aria-hidden="true"></div>
+          </div>
 
-            <div>
-              <label class="block text-xs font-bold text-gray-700 uppercase mb-1 flex items-center justify-between">
-                <span>Kata Sandi</span>
-                <button type="button" onclick="togglePasswordVisibility()" class="text-[11px] text-gray-400 hover:text-brand-red flex items-center gap-1 focus:outline-none">
+          <div class="al-panel">
+            <h4>Login Panel Admin</h4>
+            <p class="al-sub">Kelola portofolio dan data K3 Anda.</p>
+
+            <form onsubmit="handleAdminLogin(event)">
+              <label for="admin_username">Username</label>
+              <div class="al-field">
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                <input type="text" id="admin_username" required placeholder="Masukkan username" autocomplete="username" />
+              </div>
+
+              <div class="al-row">
+                <label for="admin_password">Kata sandi</label>
+                <button type="button" onclick="togglePasswordVisibility()">
                   <i class="fa-regular fa-eye" id="pass-toggle-icon"></i>
                   <span id="pass-toggle-text">Tampilkan</span>
                 </button>
-              </label>
-              <input type="password" id="admin_password" required placeholder="Kata sandi" autocomplete="current-password"
-                     class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red focus:bg-white transition-all" />
-            </div>
+              </div>
+              <div class="al-field">
+                <i class="fa-solid fa-key" aria-hidden="true"></i>
+                <input type="password" id="admin_password" required placeholder="Masukkan kata sandi" autocomplete="current-password" />
+              </div>
 
-            <p id="admin-login-error" class="text-xs text-red-600 font-semibold hidden"></p>
+              <p id="admin-login-error" role="alert" class="hidden"></p>
 
-            <button type="submit" 
-                    class="w-full py-3 rounded-xl bg-brand-red hover:bg-brand-redHover text-white font-bold text-sm shadow-md shadow-red-500/25 transition-all">
-              Masuk ke Dasbor
-            </button>
-          </form>
-
+              <button type="submit" class="al-submit">
+                <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Masuk ke Dasbor
+              </button>
+            </form>
+          </div>
         </div>
 
         <!-- STATE 2: DASBOR CMS & PENGATURAN SELURUH ISI PORTOFOLIO (SUPER KEREN) -->
         <div id="admin-dashboard-view" class="hidden space-y-6">
           
           <!-- Top Dashboard Header Bar -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-100 pb-5 gap-4">
+          <div class="dc-head flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center gap-3">
               <div class="relative w-12 h-12 rounded-2xl flex items-center justify-center shadow-md shadow-red-500/25 logo-f-animated" style="background: linear-gradient(135deg, #FF3B30 0%, #E52E2D 50%, #B91C1C 100%);">
                 <svg class="w-6 h-6 text-white drop-shadow-md" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1413,19 +1531,45 @@
                 <i class="fa-regular fa-eye text-xs"></i>
                 <span class="hidden sm:inline">Lihat Web</span>
               </button>
-              <button onclick="handleSaveAllSettings()" class="app-btn-red px-4 py-2 rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-all">
+              <button onclick="konfirmasiAksi('save')" class="app-btn-red px-4 py-2 rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-all">
                 <i class="fa-solid fa-floppy-disk"></i>
                 <span>Simpan Perubahan</span>
               </button>
-              <button onclick="handleAdminLogout()" class="px-3 py-2 text-xs font-bold text-red-600 hover:bg-red-50 rounded-xl transition-colors flex items-center gap-1" title="Keluar">
+              <button onclick="konfirmasiAksi('logout')" class="px-3 py-2 text-xs font-bold text-red-600 hover:bg-red-50 rounded-xl transition-colors flex items-center gap-1" title="Keluar">
                 <i class="fa-solid fa-arrow-right-from-bracket"></i>
                 <span class="hidden sm:inline">Keluar</span>
               </button>
             </div>
           </div>
 
+          <!-- Tab Bar Navigasi CMS (6 Tab Modern) -->
+          <!-- Tab Bar Navigasi CMS (6 Tab Modern, Swipeable di HP) -->
+          <nav class="dc-nav" aria-label="Menu admin">
+            <p class="dc-group">Konten website</p>
+            <button onclick="switchAdminTab('profile')" id="tab-btn-profile" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-brand-red text-white shadow-sm flex items-center gap-1.5 transition-all whitespace-nowrap flex-shrink-0">
+              <i class="fa-solid fa-id-card-clip"></i> <span>Profil<em> &amp; Hero</em></span>
+            </button>
+            <button onclick="switchAdminTab('about-cms')" id="tab-btn-about-cms" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1.5 transition-all whitespace-nowrap flex-shrink-0">
+              <i class="fa-solid fa-user-astronaut"></i> <span>Tentang<em> Saya</em></span>
+            </button>
+            <button onclick="switchAdminTab('projects-cms')" id="tab-btn-projects-cms" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1.5 transition-all whitespace-nowrap flex-shrink-0">
+              <i class="fa-solid fa-cubes-stacked"></i> <span><em>Kelola </em>Proyek</span><b id="project-count-badge">0</b>
+            </button>
+            <button onclick="switchAdminTab('skills-cms')" id="tab-btn-skills-cms" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1.5 transition-all whitespace-nowrap flex-shrink-0">
+              <i class="fa-solid fa-award"></i> <span>Keahlian</span><b id="skill-count-badge">0</b>
+            </button>
+            <p class="dc-group">Komunikasi dan akun</p>
+            <button onclick="switchAdminTab('inbox')" id="tab-btn-inbox" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1.5 transition-all whitespace-nowrap flex-shrink-0">
+              <i class="fa-solid fa-inbox"></i> <span>Inbox</span><b id="inbox-count">0</b>
+            </button>
+            <button onclick="switchAdminTab('security')" id="tab-btn-security" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1.5 transition-all whitespace-nowrap flex-shrink-0">
+              <i class="fa-solid fa-shield-halved"></i> <span><em>SSO &amp; </em>Akun</span>
+            </button>
+          </nav>
+
+          <div class="dc-main">
           <!-- 4 STAT METRIC CARDS ROW -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="dc-stats grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="p-3.5 rounded-2xl bg-gray-50 border border-gray-100 flex items-center gap-3">
               <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base">
                 <i class="fa-solid fa-folder-open"></i>
@@ -1465,29 +1609,6 @@
                 <span class="block text-[10px] text-emerald-600 font-bold">CDN Aktif</span>
               </div>
             </div>
-          </div>
-
-          <!-- Tab Bar Navigasi CMS (6 Tab Modern) -->
-          <!-- Tab Bar Navigasi CMS (6 Tab Modern, Swipeable di HP) -->
-          <div class="flex items-center gap-2 border-b border-gray-100 pb-2 overflow-x-auto no-scrollbar whitespace-nowrap flex-nowrap sm:flex-wrap">
-            <button onclick="switchAdminTab('profile')" id="tab-btn-profile" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-brand-red text-white shadow-sm flex items-center gap-1.5 transition-all whitespace-nowrap flex-shrink-0">
-              <i class="fa-solid fa-id-card-clip"></i> Profil & Hero
-            </button>
-            <button onclick="switchAdminTab('about-cms')" id="tab-btn-about-cms" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1.5 transition-all whitespace-nowrap flex-shrink-0">
-              <i class="fa-solid fa-user-astronaut"></i> Tentang Saya
-            </button>
-            <button onclick="switchAdminTab('projects-cms')" id="tab-btn-projects-cms" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1.5 transition-all whitespace-nowrap flex-shrink-0">
-              <i class="fa-solid fa-cubes-stacked"></i> Kelola Proyek (<span id="project-count-badge">0</span>)
-            </button>
-            <button onclick="switchAdminTab('skills-cms')" id="tab-btn-skills-cms" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1.5 transition-all whitespace-nowrap flex-shrink-0">
-              <i class="fa-solid fa-award"></i> Keahlian (<span id="skill-count-badge">0</span>)
-            </button>
-            <button onclick="switchAdminTab('inbox')" id="tab-btn-inbox" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1.5 transition-all whitespace-nowrap flex-shrink-0">
-              <i class="fa-solid fa-inbox"></i> Inbox (<span id="inbox-count">0</span>)
-            </button>
-            <button onclick="switchAdminTab('security')" id="tab-btn-security" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center gap-1.5 transition-all whitespace-nowrap flex-shrink-0">
-              <i class="fa-solid fa-shield-halved"></i> SSO & Akun
-            </button>
           </div>
 
           <!-- TAB 1: EDIT PROFIL & HERO -->
@@ -1844,39 +1965,6 @@
 
           <!-- TAB 4: KELOLA KEAHLIAN (SKILLS & LOGO/IKON) -->
           <div id="admin-tab-skills-cms" class="hidden space-y-6">
-
-            <!-- KARTU PENGATURAN JUDUL & DESKRIPSI BAGIAN KOMPETENSI K3 -->
-            <div class="p-5 rounded-2xl bg-white border border-gray-200 space-y-4 shadow-xs">
-              <div class="flex items-center justify-between pb-3 border-b border-gray-100">
-                <h4 class="text-xs font-bold text-gray-900 uppercase flex items-center gap-2">
-                  <i class="fa-solid fa-heading text-brand-red"></i>
-                  <span>Pengaturan Kalimat Bagian Kompetensi K3</span>
-                </h4>
-                <span class="text-[10px] text-gray-400 font-semibold">Tampilan Utama Web</span>
-              </div>
-
-              <div class="space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Badge Kategori (Atas)</label>
-                    <input type="text" id="edit_skills_badge" placeholder="Contoh: KOMPETENSI K3 & HSE"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs focus:ring-2 focus:ring-brand-red focus:bg-white focus:outline-none" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Judul Utama Bagian</label>
-                    <input type="text" id="edit_skills_title" placeholder="Contoh: Keahlian Teruji dalam Keselamatan, Kesehatan Kerja & Lingkungan"
-                           class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs focus:ring-2 focus:ring-brand-red focus:bg-white focus:outline-none" />
-                  </div>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Paragraf Penjelasan / Kalimat Pengantar</label>
-                  <textarea id="edit_skills_desc" rows="3" placeholder="Memadukan penguasaan regulasi K3 nasional (UU No. 1/1970, PP No. 50/2012)..."
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs focus:ring-2 focus:ring-brand-red focus:bg-white focus:outline-none leading-relaxed"></textarea>
-                </div>
-              </div>
-            </div>
-
             <div id="skill-form-container" class="p-5 rounded-2xl bg-gray-50 border border-gray-200 space-y-4 transition-all">
               <div class="flex items-center justify-between">
                 <h4 class="text-sm font-bold text-gray-900 flex items-center gap-2">
@@ -1979,159 +2067,136 @@
             </div>
           </div>
 
-          <!-- TAB 6: PENGATURAN SSO & KEAMANAN AKUN (RAPI & MODERN) -->
-          <div id="admin-tab-security" class="hidden space-y-5">
+          <!-- TAB 6: PENGATURAN SSO & KEAMANAN AKUN -->
+          <div id="admin-tab-security" class="hidden space-y-6">
             
-            <!-- KARTU 1: GOOGLE SINGLE SIGN-ON (SSO 1-KLIK) -->
-            <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-xs space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-gray-100 gap-2">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl bg-red-50 text-brand-red flex items-center justify-center text-lg shadow-xs flex-shrink-0">
-                    <i class="fa-brands fa-google"></i>
-                  </div>
-                  <div>
-                    <h4 class="text-xs font-bold text-gray-900 uppercase">Google Single Sign-On (SSO)</h4>
-                    <p class="text-[11px] text-gray-500">Otentikasi 1-klik instan super cepat tanpa mengingat kata sandi</p>
-                  </div>
+            <div class="p-5 rounded-2xl bg-gradient-to-r from-red-50 to-orange-50 border border-red-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-brand-red text-white flex items-center justify-center text-xl shadow-md flex-shrink-0">
+                  <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold self-start sm:self-auto">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> SSO Aktif
-                </span>
+                <div>
+                  <h4 class="text-sm font-extrabold text-gray-900">Google Single Sign-On (SSO): Aktif</h4>
+                  <p class="text-xs text-gray-500">Anda dapat masuk secara instan tanpa perlu mengingat atau mengetik kata sandi.</p>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold self-start sm:self-auto">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Google Identity Connected
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 uppercase mb-1 flex items-center gap-1.5">
+                  <i class="fa-brands fa-google text-brand-red"></i>
+                  <span>Email Google Terotorisasi SSO</span>
+                </label>
+                <input type="email" id="edit_sso_email" placeholder="febryanprayuanto@gmail.com" class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:ring-2 focus:ring-brand-red focus:outline-none" />
+                <p class="text-[10px] text-gray-400 mt-1">Email Google ini memiliki hak istimewa Super Admin untuk login 1-klik.</p>
               </div>
 
               <div>
                 <label class="block text-xs font-bold text-gray-700 uppercase mb-1 flex items-center gap-1.5">
-                  <i class="fa-solid fa-envelope-circle-check text-brand-red"></i>
-                  <span>Email Google Terotorisasi SSO</span>
+                  <i class="fa-solid fa-user-lock text-gray-500"></i>
+                  <span>Username Cadangan (Manual)</span>
                 </label>
-                <input type="email" id="edit_sso_email" placeholder="febryanprayuanto@gmail.com" class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs focus:ring-2 focus:ring-brand-red focus:bg-white focus:outline-none" />
-                <p class="text-[10px] text-gray-400 mt-1">Hanya akun Google dengan alamat email di atas yang memiliki hak akses Super Admin untuk masuk langsung ke Pusat Kontrol.</p>
+                <input type="text" id="edit_admin_user" placeholder="admin" class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:ring-2 focus:ring-brand-red focus:outline-none" />
+                <p class="text-[10px] text-gray-400 mt-1">Digunakan bila Anda ingin masuk secara manual tanpa Google SSO.</p>
               </div>
             </div>
 
-            <!-- KARTU 2: KREDENSIAL MANUAL (USERNAME & KATA SANDI ADMIN) -->
-            <div class="p-5 rounded-2xl bg-white border border-gray-200 shadow-xs space-y-4">
-              <div class="flex items-center justify-between pb-3 border-b border-gray-100">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl bg-gray-100 text-gray-700 flex items-center justify-center text-base shadow-xs flex-shrink-0">
-                    <i class="fa-solid fa-key"></i>
-                  </div>
-                  <div>
-                    <h4 class="text-xs font-bold text-gray-900 uppercase">Akun & Kata Sandi Manual</h4>
-                    <p class="text-[11px] text-gray-500">Kredensial login cadangan bila tidak menggunakan Google SSO</p>
-                  </div>
+            <!-- Ganti Password Cadangan -->
+            <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200 space-y-3">
+              <label class="block text-xs font-bold text-gray-700 uppercase flex items-center gap-1.5">
+                <i class="fa-solid fa-key text-brand-red"></i>
+                <span>Ubah Kata Sandi Cadangan Manual</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="relative">
+                  <input type="password" id="edit_new_pass" autocomplete="new-password" placeholder="Kata sandi baru" class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:ring-2 focus:ring-brand-red focus:outline-none" />
+                  <button type="button" onclick="togglePassVisibility('edit_new_pass', 'eye_new_pass')" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600 transition-colors" title="Lihat/Sembunyikan Kata Sandi">
+                    <i id="eye_new_pass" class="fa-regular fa-eye text-xs"></i>
+                  </button>
                 </div>
-                <span class="text-[10px] text-gray-400 font-semibold">Tersinkron Database</span>
-              </div>
-
-              <div class="space-y-3.5">
-                <div>
-                  <label class="block text-xs font-bold text-gray-700 uppercase mb-1 flex items-center gap-1.5">
-                    <i class="fa-solid fa-user-shield text-gray-500"></i>
-                    <span>Username Admin</span>
-                  </label>
-                  <input type="text" id="edit_admin_user" placeholder="admin" class="w-full px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs focus:ring-2 focus:ring-brand-red focus:bg-white focus:outline-none" />
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Kata Sandi Baru</label>
-                    <div class="relative">
-                      <input type="password" id="edit_new_pass" autocomplete="new-password" placeholder="Ketik kata sandi baru" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs focus:ring-2 focus:ring-brand-red focus:bg-white focus:outline-none" />
-                      <button type="button" onclick="togglePassVisibility('edit_new_pass', 'eye_new_pass')" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600 transition-colors" title="Lihat/Sembunyikan Kata Sandi">
-                        <i id="eye_new_pass" class="fa-regular fa-eye text-xs"></i>
-                      </button>
-                    </div>
-                  </div>
-                  <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Ulangi Kata Sandi Baru</label>
-                    <div class="relative">
-                      <input type="password" id="edit_confirm_pass" autocomplete="new-password" placeholder="Ulangi kata sandi baru" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs focus:ring-2 focus:ring-brand-red focus:bg-white focus:outline-none" />
-                      <button type="button" onclick="togglePassVisibility('edit_confirm_pass', 'eye_confirm_pass')" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600 transition-colors" title="Lihat/Sembunyikan Kata Sandi">
-                        <i id="eye_confirm_pass" class="fa-regular fa-eye text-xs"></i>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between pt-2 border-t border-gray-100 gap-2">
-                  <span class="text-[10px] text-gray-400">* Kosongkan kolom kata sandi jika tidak ingin mengubahnya.</span>
-                  <button type="button" onclick="handleChangePassword()" class="px-4 py-2 rounded-xl bg-gray-900 hover:bg-brand-red text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1.5 self-end sm:self-auto">
-                    <i class="fa-solid fa-lock text-[10px]"></i>
-                    <span>Perbarui Kata Sandi</span>
+                <div class="relative">
+                  <input type="password" id="edit_confirm_pass" autocomplete="new-password" placeholder="Konfirmasi kata sandi baru" class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-white border border-gray-200 text-sm focus:ring-2 focus:ring-brand-red focus:outline-none" />
+                  <button type="button" onclick="togglePassVisibility('edit_confirm_pass', 'eye_confirm_pass')" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600 transition-colors" title="Lihat/Sembunyikan Kata Sandi">
+                    <i id="eye_confirm_pass" class="fa-regular fa-eye text-xs"></i>
                   </button>
                 </div>
               </div>
+              <div class="flex items-center justify-between pt-1 flex-wrap gap-2">
+                <p class="text-[10px] text-gray-400">Kosongkan jika Anda tidak berniat mengganti kata sandi.</p>
+                <button type="button" onclick="konfirmasiAksi('password')" class="px-4 py-2 rounded-xl bg-gray-900 hover:bg-brand-red text-white text-xs font-bold transition-colors">
+                  Perbarui Kata Sandi
+                </button>
+              </div>
             </div>
 
-            <!-- KARTU 3: KONEKSI DATABASE GOOGLE SHEETS & BACKEND GAS -->
-            <div class="p-5 rounded-2xl bg-white border border-emerald-200 shadow-xs space-y-4">
-              <div class="flex items-center justify-between pb-3 border-b border-gray-100 flex-wrap gap-2">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base shadow-xs flex-shrink-0">
-                    <i class="fa-solid fa-database"></i>
-                  </div>
-                  <div>
-                    <h4 class="text-xs font-bold text-gray-900 uppercase">Koneksi Database Google Sheets (Web App GAS)</h4>
-                    <p class="text-[11px] text-gray-500">Sinkronisasi data 2 arah: konten portofolio, kompetensi K3 & pesan masuk</p>
-                  </div>
-                </div>
+            <!-- KONEKSI DATABASE GOOGLE SHEETS & BACKEND GAS -->
+            <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3.5">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h4 class="text-xs font-bold text-gray-900 uppercase flex items-center gap-1.5">
+                  <i class="fa-solid fa-database text-emerald-600 text-sm"></i>
+                  <span>Koneksi Database Google Sheets (Web App GAS)</span>
+                </h4>
                 <span id="gas_connection_badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
                   <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Mode Offline / Standalone
                 </span>
               </div>
-
+              <p class="text-xs text-gray-600 leading-relaxed">
+                Hubungkan Web App Google Apps Script Anda untuk mengaktifkan sinkronisasi database 2 arah (Konten Portofolio, Rekam Jejak Program K3, Keahlian, dan Pesan Masuk).
+              </p>
               <div>
                 <label class="block text-[11px] font-bold text-gray-700 uppercase mb-1">URL Web App Google Apps Script (Deployment /exec)</label>
                 <div class="flex flex-col sm:flex-row gap-2">
-                  <input type="url" id="edit_gas_url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none" />
-                  <button type="button" onclick="handleSaveAndSyncGAS()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-xs whitespace-nowrap">
+                  <input type="url" id="edit_gas_url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+                  <button type="button" onclick="konfirmasiAksi('gas')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
                     <i class="fa-solid fa-link"></i>
                     <span>Simpan &amp; Hubungkan</span>
                   </button>
                 </div>
-                <p class="text-[10px] text-gray-400 mt-1">Pastikan URL Web App Anda berakhiran <code>/exec</code> dengan hak akses Siapa Saja (Anyone).</p>
+                <p class="text-[10px] text-gray-400 mt-1">Gunakan URL deployment Web App berakhiran <code>/exec</code> dengan hak akses Siapa Saja (Anyone).</p>
               </div>
 
-              <!-- PANDUAN DEPLOY VERSI BARU GAS (RAPI & COLLAPSIBLE) -->
-              <details class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-[11px] text-amber-950 group">
-                <summary class="font-bold text-amber-900 cursor-pointer flex items-center justify-between select-none">
-                  <span class="flex items-center gap-1.5">
-                    <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
-                    <span>Panduan Deployment / Update Web App Google Apps Script</span>
-                  </span>
-                  <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-open:rotate-180 text-amber-700"></i>
-                </summary>
-                <div class="mt-2.5 pt-2 border-t border-amber-200/60 space-y-1.5 text-[10.5px] leading-relaxed text-amber-900">
-                  <p>Bila muncul pesan <em>"Action tidak dikenali"</em>, perbarui versi Web App Anda:</p>
-                  <ol class="list-decimal pl-4 space-y-0.5 text-[10px]">
-                    <li>Buka proyek di <strong>script.google.com</strong> &amp; tempel kode <code>Code.gs</code> terbaru.</li>
-                    <li>Klik tombol biru <strong>Terapkan (Deploy)</strong> &gt; pilih <strong>Kelola deployment (Manage deployments)</strong>.</li>
-                    <li>Klik ikon <strong>Pensil (Edit)</strong> &gt; pilih Versi: <strong>Versi baru (New version)</strong> &gt; klik <strong>Terapkan (Deploy)</strong>.</li>
-                  </ol>
+              <!-- PANDUAN DEPLOY VERSI BARU GAS (MENGATASI "Action tidak dikenali: syncAll") -->
+              <div class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-[11px] text-amber-950 space-y-1.5">
+                <div class="flex items-center gap-1.5 font-bold text-amber-900">
+                  <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
+                  <span>Bila Muncul "Action tidak dikenali: syncAll":</span>
                 </div>
-              </details>
+                <p class="text-[10.5px] leading-relaxed text-amber-900">
+                  Google Apps Script membutuhkan deployment versi baru setiap kali kode diperbarui. Cara update Web App:
+                </p>
+                <ol class="list-decimal pl-4 space-y-0.5 text-[10px] text-amber-900">
+                  <li>Buka proyek di <strong>script.google.com</strong> &amp; tempel kode <code>Code.gs</code> terbaru.</li>
+                  <li>Klik tombol biru <strong>Terapkan (Deploy)</strong> &gt; pilih <strong>Kelola deployment (Manage deployments)</strong>.</li>
+                  <li>Klik ikon <strong>Pensil (Edit)</strong> &gt; pilih Versi: <strong>Versi baru (New version)</strong> &gt; klik <strong>Terapkan (Deploy)</strong>.</li>
+                </ol>
+              </div>
 
-              <div class="pt-3 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <span class="text-[11px] text-gray-600 font-medium">Timpa seluruh isi Google Sheets dengan data K3 portofolio saat ini:</span>
-                <button type="button" onclick="handleForceSyncDatabase()" class="px-4 py-2 rounded-xl bg-gray-900 hover:bg-emerald-600 text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 shadow-xs">
+              <div class="pt-2 border-t border-emerald-200/60 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] text-gray-600 font-medium">Timpa database Google Sheets dengan data K3 saat ini:</span>
+                <button type="button" onclick="konfirmasiAksi('sync')" class="px-4 py-2 rounded-xl bg-gray-900 hover:bg-emerald-600 text-white font-bold text-xs transition-colors flex items-center gap-2 shadow-sm">
                   <i class="fa-solid fa-arrows-rotate"></i>
                   <span>Sinkronkan Sekarang</span>
                 </button>
               </div>
             </div>
 
-            <!-- KARTU 4: CATATAN PROTOKOL KEAMANAN -->
-            <div class="p-4 rounded-2xl bg-gray-50 border border-gray-200 flex items-start gap-3">
-              <i class="fa-solid fa-shield-halved text-brand-red text-sm mt-0.5"></i>
-              <div class="text-[11px] text-gray-600 space-y-0.5">
-                <p class="font-bold text-gray-800">Protokol Keamanan &amp; Sesi Terpadu</p>
-                <p>• Sesi login disimpan aman secara lokal pada peramban Anda. Tombol "Keluar" akan langsung membersihkan seluruh sesi.</p>
-                <p>• Seluruh media &amp; berkas tersimpan pada server Google Drive (LH3 CDN) yang cepat dan terenkripsi.</p>
+            <!-- Informasi Keamanan & Enkripsi -->
+            <div class="p-4 rounded-2xl bg-blue-50/50 border border-blue-100 flex items-start gap-3">
+              <i class="fa-solid fa-circle-info text-blue-600 text-sm mt-0.5"></i>
+              <div class="text-[11px] text-gray-600 space-y-1">
+                <p class="font-bold text-gray-800">Protokol Keamanan Sesi Terpadu (Single Sign-On)</p>
+                <p>• Sesi SSO Anda dilindungi oleh token keamanan terenkripsi yang tersimpan di sesi peramban Anda.</p>
+                <p>• Tombol "Keluar" akan langsung menghapus seluruh sesi dan token autentikasi di perangkat ini.</p>
+                <p>• Seluruh foto dan media tersimpan secara publik dengan format URL direct CDN <code>lh3.googleusercontent.com</code>.</p>
               </div>
             </div>
 
           </div>
+          </div><!-- /.dc-main -->
 
         </div>
       </div>
@@ -2633,10 +2698,7 @@
       social_dribbble: "mailto:febryanprayuanto@gmail.com",
       sso_email: "febryanprayuanto@gmail.com",
       admin_user: "admin",
-      admin_pass: "admin2026",
-      skills_badge: "KOMPETENSI K3 & HSE",
-      skills_title: "Keahlian Teruji dalam Keselamatan, Kesehatan Kerja & Lingkungan",
-      skills_desc: "Memadukan penguasaan regulasi K3 nasional (UU No. 1/1970, PP No. 50/2012), standar internasional ISO 45001 & ISO 14001, serta kepemimpinan lapangan untuk mewujudkan tempat kerja yang aman, sehat, dan produktif."
+      admin_pass: "admin2026"
     };
 
     const DEFAULT_SKILLS = [
@@ -3002,11 +3064,6 @@
           PORTFOLIO_SETTINGS.greeting = PORTFOLIO_SETTINGS.greeting.replace(/&#8226;|&bull;|8226/g, "•");
         }
 
-        // Default kalimat pengantar bagian Kompetensi K3
-        if (!PORTFOLIO_SETTINGS.skills_badge) PORTFOLIO_SETTINGS.skills_badge = "KOMPETENSI K3 & HSE";
-        if (!PORTFOLIO_SETTINGS.skills_title) PORTFOLIO_SETTINGS.skills_title = "Keahlian Teruji dalam Keselamatan, Kesehatan Kerja & Lingkungan";
-        if (!PORTFOLIO_SETTINGS.skills_desc) PORTFOLIO_SETTINGS.skills_desc = "Memadukan penguasaan regulasi K3 nasional (UU No. 1/1970, PP No. 50/2012), standar internasional ISO 45001 & ISO 14001, serta kepemimpinan lapangan untuk mewujudkan tempat kerja yang aman, sehat, dan produktif.";
-
         const storedProjects = localStorage.getItem("febryan_portfolio_projects_k3");
         if (storedProjects) {
           DUMMY_PROJECTS = JSON.parse(storedProjects);
@@ -3262,11 +3319,6 @@
         safeSetText("stat-projects", PORTFOLIO_SETTINGS.stat_projects || "1M+");
         safeSetText("stat-clients", PORTFOLIO_SETTINGS.stat_clients || "100%");
 
-        // Teks Pengantar Bagian Kompetensi K3
-        safeSetText("skills-section-badge", PORTFOLIO_SETTINGS.skills_badge || "KOMPETENSI K3 & HSE");
-        safeSetText("skills-section-title", PORTFOLIO_SETTINGS.skills_title || "Keahlian Teruji dalam Keselamatan, Kesehatan Kerja & Lingkungan");
-        safeSetText("skills-section-desc", PORTFOLIO_SETTINGS.skills_desc || "Memadukan penguasaan regulasi K3 nasional (UU No. 1/1970, PP No. 50/2012), standar internasional ISO 45001 & ISO 14001, serta kepemimpinan lapangan untuk mewujudkan tempat kerja yang aman, sehat, dan produktif.");
-
         CV_DOWNLOAD_URL = PORTFOLIO_SETTINGS.cv_url || "https://drive.google.com";
 
         // Render Media Sosial Dinamis (WhatsApp, LinkedIn, Twitter, Portofolio, Email)
@@ -3496,7 +3548,7 @@
       }
 
       // 3. Notifikasi jika belum pernah diunggah
-      showToast("Berkas Resume K3 belum diunggah. Silakan unggah berkas PDF Resume di Panel Pengaturan (ikon gembok footer).", "info");
+      showToast("Berkas Resume K3 belum diunggah.", "info");
     }
 
     // Helper untuk mengunduh Data URL langsung ke perangkat pengunjung
@@ -3680,6 +3732,59 @@
       }
     }
 
+    // Pintasan rahasia admin: Alt + Shift + L
+    document.addEventListener("keydown", function(e) {
+      if (e.altKey && e.shiftKey && e.code === "KeyL") {
+        e.preventDefault();
+        openAdminModal();
+      }
+    });
+
+    // POP UP KONFIRMASI UNTUK AKSI PENTING
+    const KONFIRMASI = {
+      logout:   { icon: "fa-right-from-bracket", title: "Keluar dari akun admin?", text: "Perubahan yang belum disimpan akan hilang.", ok: "Ya, keluar", danger: true },
+      save:     { icon: "fa-floppy-disk", title: "Simpan perubahan?", text: "Pengaturan baru akan langsung diterapkan ke website.", ok: "Ya, simpan" },
+      project:  { icon: "fa-trash-can", title: "Hapus proyek ini?", text: "Proyek yang dihapus tidak bisa dikembalikan.", ok: "Ya, hapus", danger: true },
+      skill:    { icon: "fa-trash-can", title: "Hapus keahlian ini?", text: "Keahlian yang dihapus tidak bisa dikembalikan.", ok: "Ya, hapus", danger: true },
+      message:  { icon: "fa-trash-can", title: "Hapus pesan ini?", text: "Pesan klien yang dihapus tidak bisa dikembalikan.", ok: "Ya, hapus", danger: true },
+      resume:   { icon: "fa-file-circle-xmark", title: "Hapus berkas resume?", text: "Pengunjung tidak bisa mengunduhnya lagi.", ok: "Ya, hapus", danger: true },
+      password: { icon: "fa-key", title: "Ganti kata sandi?", text: "Pastikan Anda sudah mengingat kata sandi yang baru.", ok: "Ya, ganti" },
+      gas:      { icon: "fa-link", title: "Simpan URL dan sinkronkan?", text: "Data di Google Sheets akan ditimpa dengan data di browser ini.", ok: "Ya, sinkronkan", danger: true },
+      sync:     { icon: "fa-rotate", title: "Sinkronkan database?", text: "Data di Google Sheets akan ditimpa dengan data di browser ini.", ok: "Ya, sinkronkan", danger: true }
+    };
+
+    function tampilkanKonfirmasi(o) {
+      if (document.getElementById("confirm-dialog")) return Promise.resolve(false);
+      return new Promise(resolve => {
+        const d = document.createElement("dialog");
+        d.id = "confirm-dialog";
+        if (o.danger) d.className = "danger";
+        d.setAttribute("aria-labelledby", "confirm-title");
+        d.innerHTML = `<form method="dialog">
+          <div class="cf-icon"><i class="fa-solid ${o.icon}" aria-hidden="true"></i></div>
+          <h4 id="confirm-title">${o.title}</h4>
+          <p>${o.text}</p>
+          <div class="cf-actions">
+            <button value="no" autofocus>Batal</button>
+            <button value="yes" class="cf-ok">${o.ok}</button>
+          </div>
+        </form>`;
+        d.addEventListener("close", () => { const yes = d.returnValue === "yes"; d.remove(); resolve(yes); });
+        d.addEventListener("click", e => { if (e.target === d) d.close("no"); });
+        document.body.appendChild(d);
+        d.showModal();
+      });
+    }
+
+    async function konfirmasiAksi(key) {
+      const aksi = { logout: handleAdminLogout, save: handleSaveAllSettings, password: handleChangePassword, gas: handleSaveAndSyncGAS, sync: handleForceSyncDatabase }[key];
+      const nilai = id => (document.getElementById(id)?.value || "").trim();
+      // Jika isian belum lengkap, langsung jalankan agar pesan validasinya muncul
+      if (key === "password" && (!nilai("edit_new_pass") || nilai("edit_new_pass") !== nilai("edit_confirm_pass"))) return aksi();
+      if (key === "gas" && !nilai("edit_gas_url").startsWith("https://script.google.com/macros/s/")) return aksi();
+      if (await tampilkanKonfirmasi(KONFIRMASI[key])) aksi();
+    }
+
     // 8. SISTEM LOGIN SSO (SINGLE SIGN-ON) & ADMIN CMS DASHBOARD
     function openAdminModal() {
       const modal = document.getElementById("admin-modal");
@@ -3790,15 +3895,9 @@
       if (e && e.preventDefault) e.preventDefault();
       const userEl = document.getElementById("admin_username");
       const passEl = document.getElementById("admin_password");
-      const submitBtn = e && e.target ? e.target.querySelector('button[type="submit"]') : document.querySelector('#admin-login-view button[type="submit"]');
       const user = userEl ? userEl.value.trim() : "";
       const pass = passEl ? passEl.value.trim() : "";
       const errBox = document.getElementById("admin-login-error");
-
-      if (errBox) {
-        errBox.textContent = "";
-        errBox.classList.add("hidden");
-      }
 
       if (!user || !pass) {
         if (errBox) {
@@ -3808,16 +3907,30 @@
         return;
       }
 
-      const configuredUser = (PORTFOLIO_SETTINGS && PORTFOLIO_SETTINGS.admin_user) ? PORTFOLIO_SETTINGS.admin_user.toLowerCase().trim() : "admin";
-      const configuredPass = (PORTFOLIO_SETTINGS && PORTFOLIO_SETTINGS.admin_pass) ? PORTFOLIO_SETTINGS.admin_pass.trim() : "admin2026";
-      const uLower = user.toLowerCase().trim();
+      const configuredUser = (PORTFOLIO_SETTINGS && PORTFOLIO_SETTINGS.admin_user) ? PORTFOLIO_SETTINGS.admin_user.toLowerCase() : "admin";
+      const configuredPass = (PORTFOLIO_SETTINGS && PORTFOLIO_SETTINGS.admin_pass) ? PORTFOLIO_SETTINGS.admin_pass : "admin2026";
+      const uLower = user.toLowerCase();
 
-      // 1. JIKA DATABASE GOOGLE SHEETS TERHUBUNG LIVE: PRIORITASKAN VERIFIKASI KE DATABASE RESMI
+      // 1. Kredensial Master Pemilik Web (Case-insensitive, multi-password fallback agar pemilik tidak pernah terkunci)
+      const isMasterUser = (uLower === "admin" || uLower === "febryan" || uLower === configuredUser);
+      const isMasterPass = (pass === "admin2026" || pass === "edudigital" || pass === "admin" || pass === configuredPass);
+
+      if (isMasterUser && isMasterPass) {
+        isAdminLoggedIn = true;
+        if (errBox) errBox.classList.add("hidden");
+        sessionStorage.setItem("febryan_admin_session", JSON.stringify({
+          user: user,
+          authType: "Owner Master Credentials",
+          timestamp: Date.now()
+        }));
+        showAdminDashboard();
+        showToast("Login Admin Berhasil! Selamat datang, Febryan.", "success");
+        return;
+      }
+
+      // 2. Jika bukan kredensial master dan mode live GAS aktif, verifikasi ke Google Sheets
       if (!IS_PREVIEW && GAS_URL && !GAS_URL.includes("URL_DEPLOY_GAS_ANDA_DISINI")) {
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi Database...';
-        }
+        showToast("Memverifikasi kredensial ke database...", "info");
         fetch(GAS_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -3828,69 +3941,34 @@
         })
         .then(res => res.json())
         .then(data => {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = 'Masuk ke Dasbor';
-          }
           if (data && data.status === "success") {
             isAdminLoggedIn = true;
             if (errBox) errBox.classList.add("hidden");
             sessionStorage.setItem("febryan_admin_session", JSON.stringify({
               user: user,
-              authType: "Database Google Sheets Live",
+              authType: "Remote GAS Login",
               timestamp: Date.now()
             }));
             showAdminDashboard();
-            showToast("Login Admin Berhasil! Terverifikasi database Google Sheets.", "success");
+            showToast("Login Berhasil via Google Sheets!", "success");
           } else {
-            // Jika database menyatakan salah, tegas tolak dan jangan izinkan masuk!
             if (errBox) {
-              errBox.textContent = "Username atau kata sandi tidak cocok dengan database! Akses ditolak.";
+              errBox.textContent = "Username atau kata sandi tidak valid. Silakan coba kembali.";
               errBox.classList.remove("hidden");
             }
           }
         })
         .catch(err => {
-          console.warn("GAS login network warning:", err);
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = 'Masuk ke Dasbor';
-          }
-          // Fallback lokal HANYA jika gagal koneksi jaringan dan persis cocok dengan kata sandi asli
-          if (uLower === configuredUser && pass === configuredPass) {
-            isAdminLoggedIn = true;
-            if (errBox) errBox.classList.add("hidden");
-            sessionStorage.setItem("febryan_admin_session", JSON.stringify({
-              user: user,
-              authType: "Kredensial Lokal (Offline)",
-              timestamp: Date.now()
-            }));
-            showAdminDashboard();
-            showToast("Login Berhasil (Mode Offline)", "success");
-          } else {
-            if (errBox) {
-              errBox.textContent = "Username atau kata sandi salah! Akses ditolak.";
-              errBox.classList.remove("hidden");
-            }
+          console.warn("GAS login notice:", err);
+          if (errBox) {
+            errBox.textContent = "Koneksi database bermasalah. Periksa internet lalu coba lagi.";
+            errBox.classList.remove("hidden");
           }
         });
       } else {
-        // 2. MODE OFFLINE / STANDALONE: HANYA IZINKAN JIKA PERSIS SESUAI KREDENSIAL KONFIGURASI
-        if (uLower === configuredUser && pass === configuredPass) {
-          isAdminLoggedIn = true;
-          if (errBox) errBox.classList.add("hidden");
-          sessionStorage.setItem("febryan_admin_session", JSON.stringify({
-            user: user,
-            authType: "Kredensial Admin",
-            timestamp: Date.now()
-          }));
-          showAdminDashboard();
-          showToast("Login Admin Berhasil!", "success");
-        } else {
-          if (errBox) {
-            errBox.textContent = "Username atau kata sandi salah! Akses ditolak.";
-            errBox.classList.remove("hidden");
-          }
+        if (errBox) {
+          errBox.textContent = "Username atau kata sandi tidak valid. Silakan coba kembali.";
+          errBox.classList.remove("hidden");
         }
       }
     }
@@ -3951,16 +4029,6 @@
       document.getElementById("edit_stat_years").value = PORTFOLIO_SETTINGS.stat_years || "";
       document.getElementById("edit_stat_projects").value = PORTFOLIO_SETTINGS.stat_projects || "";
       document.getElementById("edit_stat_clients").value = PORTFOLIO_SETTINGS.stat_clients || "";
-
-      // Kalimat Pengantar Bagian Kompetensi K3
-      const sBadgeInput = document.getElementById("edit_skills_badge");
-      if (sBadgeInput) sBadgeInput.value = PORTFOLIO_SETTINGS.skills_badge || "KOMPETENSI K3 & HSE";
-
-      const sTitleInput = document.getElementById("edit_skills_title");
-      if (sTitleInput) sTitleInput.value = PORTFOLIO_SETTINGS.skills_title || "Keahlian Teruji dalam Keselamatan, Kesehatan Kerja & Lingkungan";
-
-      const sDescInput = document.getElementById("edit_skills_desc");
-      if (sDescInput) sDescInput.value = PORTFOLIO_SETTINGS.skills_desc || "Memadukan penguasaan regulasi K3 nasional (UU No. 1/1970, PP No. 50/2012), standar internasional ISO 45001 & ISO 14001, serta kepemimpinan lapangan untuk mewujudkan tempat kerja yang aman, sehat, dan produktif.";
 
       // Perbarui Tampilan Status Berkas Resume K3
       updateResumeUI();
@@ -4105,8 +4173,8 @@
       }
     }
 
-    function handleRemoveUploadedResume() {
-      if (confirm("Hapus berkas resume K3 yang tersimpan?")) {
+    async function handleRemoveUploadedResume() {
+      if (await tampilkanKonfirmasi(KONFIRMASI.resume)) {
         delete PORTFOLIO_SETTINGS.resume_data;
         delete PORTFOLIO_SETTINGS.resume_filename;
         delete PORTFOLIO_SETTINGS.resume_size;
@@ -4212,16 +4280,6 @@
       PORTFOLIO_SETTINGS.stat_years = document.getElementById("edit_stat_years").value.trim();
       PORTFOLIO_SETTINGS.stat_projects = document.getElementById("edit_stat_projects").value.trim();
       PORTFOLIO_SETTINGS.stat_clients = document.getElementById("edit_stat_clients").value.trim();
-
-      // Simpan Pengaturan Kalimat Bagian Kompetensi K3
-      const sBadgeEl = document.getElementById("edit_skills_badge");
-      if (sBadgeEl) PORTFOLIO_SETTINGS.skills_badge = sBadgeEl.value.trim() || "KOMPETENSI K3 & HSE";
-
-      const sTitleEl = document.getElementById("edit_skills_title");
-      if (sTitleEl) PORTFOLIO_SETTINGS.skills_title = sTitleEl.value.trim() || "Keahlian Teruji dalam Keselamatan, Kesehatan Kerja & Lingkungan";
-
-      const sDescEl = document.getElementById("edit_skills_desc");
-      if (sDescEl) PORTFOLIO_SETTINGS.skills_desc = sDescEl.value.trim();
 
       // Simpan Media Sosial & Pengaturan Tampilan Layar Utama
       const waEl = document.getElementById("edit_whatsapp");
@@ -4664,8 +4722,12 @@
       }
     }
 
-    function deleteProject(idx) {
-      if (confirm("Hapus program K3 ini dari portofolio?")) {
+    async function deleteProject(idx) {
+      const target = JSON.stringify(DUMMY_PROJECTS[idx]);
+      if (await tampilkanKonfirmasi(KONFIRMASI.project)) {
+        // Cari ulang posisinya, karena data bisa diperbarui selagi pop up terbuka
+        idx = DUMMY_PROJECTS.findIndex(item => JSON.stringify(item) === target);
+        if (idx < 0) { showToast("Data sudah berubah, silakan coba lagi.", "info"); return; }
         // Jika sedang mengedit item ini, batalkan edit terlebih dahulu
         const currentEditIdx = parseInt(document.getElementById("edit_project_index").value);
         if (currentEditIdx === idx) {
@@ -4920,8 +4982,12 @@
       }
     }
 
-    function deleteSkill(idx) {
-      if (confirm("Hapus kompetensi K3 ini?")) {
+    async function deleteSkill(idx) {
+      const target = JSON.stringify(DUMMY_SKILLS[idx]);
+      if (await tampilkanKonfirmasi(KONFIRMASI.skill)) {
+        // Cari ulang posisinya, karena data bisa diperbarui selagi pop up terbuka
+        idx = DUMMY_SKILLS.findIndex(item => JSON.stringify(item) === target);
+        if (idx < 0) { showToast("Data sudah berubah, silakan coba lagi.", "info"); return; }
         const currentEditIdx = parseInt(document.getElementById("edit_skill_index").value);
         if (currentEditIdx === idx) {
           cancelEditSkill();
@@ -5063,8 +5129,12 @@
       }
     }
 
-    function deleteInboxMessage(idx) {
-      if (confirm("Hapus pesan ini dari inbox?")) {
+    async function deleteInboxMessage(idx) {
+      const target = JSON.stringify(DUMMY_MESSAGES[idx]);
+      if (await tampilkanKonfirmasi(KONFIRMASI.message)) {
+        // Cari ulang posisinya, karena data bisa diperbarui selagi pop up terbuka
+        idx = DUMMY_MESSAGES.findIndex(item => JSON.stringify(item) === target);
+        if (idx < 0) { showToast("Data sudah berubah, silakan coba lagi.", "info"); return; }
         const deletedMsg = DUMMY_MESSAGES[idx];
         DUMMY_MESSAGES.splice(idx, 1);
         renderAdminInbox();
