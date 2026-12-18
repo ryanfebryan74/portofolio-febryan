@@ -464,6 +464,81 @@
     #confirm-dialog button:focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
     @keyframes cf-in { from { opacity: 0; transform: translateY(12px) scale(.96); } }
     @media (prefers-reduced-motion: reduce) { #confirm-dialog { animation: none; } }
+    /* ===== TOP BAR ===== */
+    #blogger-portfolio-app #site-header { background: rgba(255,255,255,.96); border-bottom: 1px solid rgba(15,23,42,.06); animation: navDrop .7s cubic-bezier(.22,.8,.24,1) backwards; transition: background .3s, box-shadow .3s; }
+    #blogger-portfolio-app #site-header.nav-scrolled { background: rgba(255,255,255,.76); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 12px 32px -14px rgba(15,23,42,.28); }
+    #blogger-portfolio-app #site-header > .max-w-7xl > div { height: 64px; transition: height .3s ease; }
+    #blogger-portfolio-app #site-header.nav-scrolled > .max-w-7xl > div { height: 56px; }
+    #nav-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #E52E2D, #f97316, #facc15); pointer-events: none; }
+    #main-nav { position: relative; gap: 2px !important; padding: 5px; border-radius: 999px; background: rgba(15,23,42,.045); border: 1px solid rgba(15,23,42,.05); }
+    #main-nav .app-nav-link { position: relative; z-index: 1; padding: 8px 11px !important; border-radius: 999px; font-size: 12px !important; transition: color .25s; }
+    #main-nav .app-nav-link.active { color: #E52E2D !important; }
+    #nav-indicator { position: absolute; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(15,23,42,.13), inset 0 0 0 1px rgba(229,46,45,.16); opacity: 0; transition: left .38s cubic-bezier(.22,.8,.24,1), width .38s cubic-bezier(.22,.8,.24,1), opacity .2s; pointer-events: none; }
+    .nav-cta { position: relative; overflow: hidden; }
+    .nav-cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); transform: translateX(-120%); animation: navShine 3.8s ease-in-out infinite; pointer-events: none; }
+    #blogger-portfolio-app #mobile-menu-btn { transition: background .25s, color .25s, transform .25s; }
+    #blogger-portfolio-app #site-header.menu-open #mobile-menu-btn { background: #E52E2D; color: #fff; transform: rotate(90deg); }
+    #blogger-portfolio-app #mobile-nav { margin: 0 12px 12px; padding: 6px 14px 14px !important; border: 1px solid rgba(15,23,42,.06); border-radius: 20px; box-shadow: 0 24px 50px -18px rgba(15,23,42,.35); }
+    #blogger-portfolio-app #mobile-nav:not(.hidden) { animation: drawerIn .35s cubic-bezier(.22,.8,.24,1); }
+    #blogger-portfolio-app #mobile-nav:not(.hidden) > a { animation: itemIn .45s cubic-bezier(.22,.8,.24,1) backwards; }
+    #mobile-nav > a:nth-child(2) { animation-delay: .04s !important; } #mobile-nav > a:nth-child(3) { animation-delay: .08s !important; } #mobile-nav > a:nth-child(4) { animation-delay: .12s !important; }
+    #mobile-nav > a:nth-child(5) { animation-delay: .16s !important; } #mobile-nav > a:nth-child(6) { animation-delay: .2s !important; } #mobile-nav > a:nth-child(7) { animation-delay: .24s !important; }
+    #mobile-nav > a.active { color: #E52E2D !important; background: rgba(229,46,45,.07); border-radius: 12px; padding-left: 12px; padding-right: 12px; border-bottom-color: transparent; }
+    #mobile-nav > a.active i { color: #E52E2D !important; }
+    @media (min-width: 640px) { #blogger-portfolio-app #site-header > .max-w-7xl > div { height: 80px; } #blogger-portfolio-app #site-header.nav-scrolled > .max-w-7xl > div { height: 64px; } }
+    @media (min-width: 1024px) { #main-nav { display: flex; } }
+    @media (min-width: 1280px) { #main-nav .app-nav-link { padding: 9px 16px !important; font-size: 13px !important; } }
+    @keyframes navDrop { from { transform: translateY(-100%); opacity: 0; } }
+    @keyframes navShine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+    @keyframes drawerIn { from { opacity: 0; transform: translateY(-12px) scale(.98); } }
+    @keyframes itemIn { from { opacity: 0; transform: translateX(-16px); } }
+
+    /* ===== ANIMASI MASUK DAN SCROLL ===== */
+    .rv-on #blogger-portfolio-app [data-rv] { transition: opacity .8s cubic-bezier(.22,.8,.24,1) var(--rv-d, 0ms), transform .95s cubic-bezier(.22,.8,.24,1) var(--rv-d, 0ms), filter .8s ease var(--rv-d, 0ms), clip-path 1s cubic-bezier(.22,.8,.24,1) var(--rv-d, 0ms) !important; will-change: transform, opacity; }
+    .rv-on #blogger-portfolio-app [data-rv]:not(.rv-in) { opacity: 0; }
+    .rv-on #blogger-portfolio-app [data-rv="up"]:not(.rv-in) { transform: translate3d(0,34px,0); filter: blur(5px); }
+    .rv-on #blogger-portfolio-app [data-rv="left"]:not(.rv-in) { transform: translate3d(-56px,0,0); filter: blur(4px); }
+    .rv-on #blogger-portfolio-app [data-rv="right"]:not(.rv-in) { transform: translate3d(56px,0,0); filter: blur(4px); }
+    .rv-on #blogger-portfolio-app [data-rv="card"]:not(.rv-in) { transform: translate3d(0,44px,0) scale(.95); }
+    .rv-on #blogger-portfolio-app [data-rv="zoom"]:not(.rv-in) { transform: scale(.88); clip-path: inset(8% round 24px); }
+    .rv-on #blogger-portfolio-app [data-rv="zoom-in"]:not(.rv-in) { opacity: 1; transform: scale(1.14); }
+    .rv-on #blogger-portfolio-app [data-rv].rv-in { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: inset(0 round 0) !important; }
+    @media (prefers-reduced-motion: reduce) { #site-header, #mobile-nav, #mobile-nav > a, .nav-cta::after { animation: none !important; } #nav-indicator { transition: none; } }
+    /* ===== LATAR BELAKANG BERGERAK ===== */
+    #bg-fx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 55%, #fff7f6 100%); }
+    #bg-fx i { position: absolute; display: block; border-radius: 50%; will-change: transform; }
+    #bg-fx .bg-o1 { width: 62vmax; height: 62vmax; left: -20vmax; top: -24vmax; background: radial-gradient(circle, rgba(229,46,45,.17) 0%, rgba(229,46,45,0) 66%); animation: bgDrift1 26s ease-in-out infinite alternate; }
+    #bg-fx .bg-o2 { width: 54vmax; height: 54vmax; right: -22vmax; top: 18vh; background: radial-gradient(circle, rgba(250,204,21,.20) 0%, rgba(250,204,21,0) 66%); animation: bgDrift2 32s ease-in-out infinite alternate; }
+    #bg-fx .bg-o3 { width: 58vmax; height: 58vmax; left: 8vw; bottom: -30vmax; background: radial-gradient(circle, rgba(59,92,170,.13) 0%, rgba(59,92,170,0) 66%); animation: bgDrift3 38s ease-in-out infinite alternate; }
+    #bg-fx .bg-grid { inset: -30px; border-radius: 0; background-image: radial-gradient(rgba(15,23,42,.10) 1.2px, transparent 1.4px); background-size: 30px 30px; -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 35%, #000 0%, transparent 75%); opacity: .55; animation: bgGrid 48s linear infinite; }
+    @keyframes bgDrift1 { to { transform: translate3d(14vmax, 10vmax, 0) scale(1.12); } }
+    @keyframes bgDrift2 { to { transform: translate3d(-12vmax, 14vmax, 0) scale(.92); } }
+    @keyframes bgDrift3 { to { transform: translate3d(16vmax, -9vmax, 0) scale(1.1); } }
+    @keyframes bgGrid { to { transform: translate3d(30px, 30px, 0); } }
+    /* Section dibuat semi transparan agar latar bergerak terlihat halus di belakang konten */
+    #blogger-portfolio-app section[class*="bg-white"] { background-color: rgba(255,255,255,.38) !important; }
+    #blogger-portfolio-app section[class*="bg-gray-50"] { background-color: rgba(248,250,252,.50) !important; }
+    #blogger-portfolio-app footer[class*="bg-white"] { background-color: rgba(255,255,255,.82) !important; }
+    @media (prefers-reduced-motion: reduce) { #bg-fx i { animation: none !important; } }
+    /* ===== FOOTER ===== */
+    #blogger-portfolio-app .site-footer { position: relative; padding-top: 24px; padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)); }
+    .site-footer .ft-wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+    .site-footer .ft-copy p { margin: 0; }
+    .site-footer .ft-line { font-size: 12px; font-weight: 600; color: #6b7280; }
+    .site-footer .ft-role { margin-top: 2px !important; font-size: 11px; line-height: 1.5; color: #6b7280; }
+    .site-footer .ft-rights { margin-top: 2px !important; font-size: 10px; color: #9ca3af; }
+    .site-footer .ft-tag { margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; padding: 8px 14px; border-radius: 999px; background: #f8fafc; border: 1px solid #e5e7eb; font-size: 11px; font-weight: 600; line-height: 1.4; color: #6b7280; }
+    .site-footer .ft-tag i { flex: none; color: #E52E2D; }
+    .site-footer #admin-secret-btn { position: absolute; right: -8px; bottom: -14px; }
+    @media (min-width: 640px) {
+      #blogger-portfolio-app .site-footer { padding-top: 26px; padding-bottom: 24px; }
+      .site-footer .ft-wrap { flex-direction: row; justify-content: space-between; text-align: left; gap: 20px; }
+      .site-footer .ft-copy { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
+      .site-footer .ft-copy p { margin: 0 !important; }
+      .site-footer .ft-line, .site-footer .ft-role, .site-footer .ft-rights { font-size: 11px; }
+      .site-footer .ft-role::before, .site-footer .ft-rights::before { content: "\00B7"; margin-right: 6px; color: #d1d5db; }
+      .site-footer #admin-secret-btn { right: -12px; bottom: -16px; }
+    }
   </style>
 </head>
 <body>
@@ -476,8 +551,12 @@
   <!-- ROOT CONTAINER APLIKASI WEB -->
   <div id="blogger-portfolio-app">
 
+    <!-- LATAR BELAKANG BERGERAK (HALUS, TIDAK MENGGANGGU) -->
+    <div id="bg-fx" aria-hidden="true"><i class="bg-o1"></i><i class="bg-o2"></i><i class="bg-o3"></i><i class="bg-grid"></i></div>
+
     <!-- NAVBAR UTAMA (RESPONSIF PENUH UNTUK LAPTOP, TABLET & HANDPHONE) -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+    <header id="site-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+      <div id="nav-progress" aria-hidden="true"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           
@@ -501,7 +580,8 @@
           </a>
 
           <!-- DESKTOP NAV LINKS (TAMPIL DI LAYAR BESAR & TIDAK AKAN PERNAH WRAPPING) -->
-          <nav class="hidden lg:flex items-center gap-3.5 xl:gap-6 flex-shrink-0">
+          <nav id="main-nav" class="hidden lg:flex items-center gap-3.5 xl:gap-6 flex-shrink-0" aria-label="Menu utama">
+            <span id="nav-indicator" aria-hidden="true"></span>
             <a href="#home" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="app-nav-link text-xs xl:text-sm font-bold whitespace-nowrap py-1">Home</a>
             <a href="#skills" class="app-nav-link text-xs xl:text-sm font-bold whitespace-nowrap py-1">Kompetensi</a>
             <a href="#about" class="app-nav-link text-xs xl:text-sm font-bold whitespace-nowrap py-1">Tentang</a>
@@ -513,14 +593,14 @@
           <!-- RIGHT ACTIONS: CTA DOWNLOAD CV & MOBILE TOGGLE -->
           <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <a href="javascript:void(0)" onclick="handleDownloadCV()" 
-               class="hidden md:inline-flex items-center gap-1.5 text-xs xl:text-sm font-bold px-3.5 xl:px-5 py-2.5 rounded-full shadow-lg shadow-red-500/25 transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
+               class="nav-cta hidden md:inline-flex items-center gap-1.5 text-xs xl:text-sm font-bold px-3.5 xl:px-5 py-2.5 rounded-full shadow-lg shadow-red-500/25 transition-all hover:scale-105 active:scale-95 whitespace-nowrap"
                style="background-color: #E52E2D !important; color: #ffffff !important; border: 1px solid #E52E2D !important;">
               <span style="color: #ffffff !important; font-weight: 700 !important;">Resume K3</span>
               <i class="fa-solid fa-file-shield text-xs" style="color: #ffffff !important;"></i>
             </a>
 
             <!-- Mobile Hamburger Button: Tampil di Tablet & Handphone (< lg) -->
-            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl bg-gray-100 text-gray-700 hover:text-brand-red hover:bg-gray-200 transition-colors focus:outline-none" aria-label="Toggle Navigation">
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Buka menu" aria-expanded="false" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl bg-gray-100 text-gray-700 hover:text-brand-red hover:bg-gray-200 transition-colors focus:outline-none" aria-label="Toggle Navigation">
               <i class="fa-solid fa-bars text-base sm:text-lg" id="mobile-menu-icon"></i>
             </button>
           </div>
@@ -529,7 +609,7 @@
 
       <!-- MOBILE NAV DRAWER (HALUS & BERSIH DI HANDPHONE) -->
       <div id="mobile-nav" class="hidden lg:hidden bg-white/98 backdrop-blur-lg border-b border-gray-200 px-6 pt-3 pb-6 space-y-2.5 shadow-xl">
-        <a href="#home" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); toggleMobileMenu();" class="block text-base font-bold text-brand-red py-2.5 border-b border-gray-100 flex items-center justify-between">
+        <a href="#home" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); toggleMobileMenu();" class="block text-base font-semibold text-gray-700 py-2.5 border-b border-gray-100 flex items-center justify-between">
           <span>Home</span>
           <i class="fa-solid fa-chevron-right text-xs"></i>
         </a>
@@ -1205,19 +1285,19 @@
     </section>
 
     <!-- FOOTER RESMI (HANYA COPYRIGHT SAJA SESUAI PERMINTAAN) -->
-    <footer class="bg-white border-t border-gray-100 py-6 sm:py-7">
+    <footer class="site-footer bg-white border-t border-gray-100 py-6 sm:py-7">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500 text-center sm:text-left">
-          <div>
-            <span>&copy; <span id="current-year">2026</span> <strong class="text-gray-900 font-bold" id="copyright-name">Febryan</strong>. Health, Safety &amp; Environment (HSE) Specialist. All rights reserved.</span>
+        <div class="ft-wrap">
+          <div class="ft-copy">
+            <p class="ft-line">&copy; <span id="current-year">2026</span> <strong class="text-gray-900 font-bold" id="copyright-name">Febryan</strong></p>
+            <p class="ft-role">Health, Safety &amp; Environment (HSE) Specialist</p>
+            <p class="ft-rights">All rights reserved.</p>
           </div>
-          <div class="flex items-center justify-center gap-3">
-            <span class="text-[11px] text-gray-400">Safety Culture & Zero Accident Workplace</span>
-            <!-- Kunci Akses Rahasia Admin CMS (transparan, tetap bisa diklik) -->
-            <button type="button" onclick="openAdminModal()" id="admin-secret-btn" tabindex="-1" aria-hidden="true">
-              <i class="fa-solid fa-lock text-xs"></i>
-            </button>
-          </div>
+          <p class="ft-tag"><i class="fa-solid fa-helmet-safety" aria-hidden="true"></i> Safety Culture &amp; Zero Accident Workplace</p>
+          <!-- Kunci Akses Rahasia Admin CMS (transparan, tetap bisa diklik) -->
+          <button type="button" onclick="openAdminModal()" id="admin-secret-btn" tabindex="-1" aria-hidden="true">
+            <i class="fa-solid fa-lock text-xs"></i>
+          </button>
         </div>
       </div>
     </footer>
@@ -3581,10 +3661,178 @@
       }
     }
 
+
+    // ==========================================
+    // TOP BAR: SCROLL STATE, PROGRESS, SCROLLSPY, INDIKATOR MENU
+    // ==========================================
+    (function initTopBar() {
+      function run() {
+        const header = document.getElementById("site-header");
+        const nav = document.getElementById("main-nav");
+        const ind = document.getElementById("nav-indicator");
+        const bar = document.getElementById("nav-progress");
+        if (!header || !nav) return;
+        const desk = Array.from(nav.querySelectorAll("a"));
+        const all = desk.concat(Array.from(document.querySelectorAll("#mobile-nav > a[href^='#']")));
+        const ids = ["home", "skills", "about", "portfolio", "services", "contact"];
+        let current = "home";
+
+        function move(a) {
+          if (!ind) return;
+          if (!a || !a.offsetWidth) { ind.style.opacity = "0"; return; }
+          ind.style.opacity = "1";
+          ind.style.left = a.offsetLeft + "px";
+          ind.style.width = a.offsetWidth + "px";
+        }
+        function activeLink() { return desk.find(a => a.classList.contains("active")); }
+
+        function update() {
+          const y = window.scrollY || document.documentElement.scrollTop;
+          header.classList.toggle("nav-scrolled", y > 24);
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          if (bar) bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+          let cur = ids[0];
+          ids.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && el.getBoundingClientRect().top + y <= y + 160) cur = id;
+          });
+          if (max > 0 && y >= max - 4) cur = ids[ids.length - 1];
+          if (cur !== current || !activeLink()) {
+            current = cur;
+            all.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+            move(activeLink());
+          }
+        }
+
+        let ticking = false;
+        window.addEventListener("scroll", () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => { ticking = false; update(); });
+        }, { passive: true });
+        window.addEventListener("resize", () => { update(); move(activeLink()); });
+        desk.forEach(a => a.addEventListener("mouseenter", () => move(a)));
+        nav.addEventListener("mouseleave", () => move(activeLink()));
+        desk.forEach(a => a.addEventListener("focus", () => move(a)));
+        desk.forEach(a => a.addEventListener("blur", () => move(activeLink())));
+        update();
+        setTimeout(() => move(activeLink()), 300);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move(activeLink()));
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+    })();
+
+    // ==========================================
+    // ANIMASI MASUK & SCROLL UNTUK SEMUA TEKS DAN FOTO
+    // ==========================================
+    (function initRevealAnimations() {
+      function run() {
+        const root = document.getElementById("blogger-portfolio-app");
+        if (!root || !("IntersectionObserver" in window)) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const SELECTOR = 'h1,h2,h3,h4,h5,p,img,li,blockquote,a,button,[class*="rounded-full"],[class*="rounded-2xl"],[class*="rounded-3xl"]';
+        const SKIP = '[id*="modal"],#toast-notification,#admin-modal,header,[data-rv-skip]';
+        const pending = new Set();
+
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(en => { if (en.isIntersecting) show(en.target); });
+        }, { threshold: 0.12, rootMargin: "0px" });
+
+        function show(el) {
+          if (!pending.has(el)) return;
+          pending.delete(el);
+          io.unobserve(el);
+          el.classList.add("rv-in");
+          el.setAttribute("data-rv-done", "");
+          const delay = parseInt((el.style.getPropertyValue("--rv-d") || "0"), 10) || 0;
+          // Setelah animasi selesai, kembalikan elemen ke gaya aslinya agar efek hover tetap normal
+          setTimeout(() => {
+            el.removeAttribute("data-rv");
+            el.classList.remove("rv-in");
+            el.style.removeProperty("--rv-d");
+          }, 1300 + delay);
+        }
+
+        // Elemen yang sudah terlewati (misalnya setelah klik menu) langsung ditampilkan
+        function flushAbove() {
+          const atEnd = window.innerHeight + (window.scrollY || 0) >= document.documentElement.scrollHeight - 4;
+          pending.forEach(el => {
+            if (!el.isConnected) { pending.delete(el); return; }
+            const r = el.getBoundingClientRect();
+            // Yang sudah terlewati, atau yang terlihat saat halaman mentok di bawah, langsung ditampilkan
+            if (r.bottom < 0 || (atEnd && r.top < window.innerHeight)) show(el);
+          });
+        }
+
+        function scan() {
+          const vw = window.innerWidth;
+          const found = [];
+          root.querySelectorAll("section, footer").forEach(sec => {
+            sec.querySelectorAll(SELECTOR).forEach(el => {
+              if (el.hasAttribute("data-rv") || el.hasAttribute("data-rv-done") || el.closest(SKIP)) return;
+              const parentTarget = el.parentElement && el.parentElement.closest("[data-rv]");
+              const isImg = el.tagName === "IMG";
+              if (parentTarget && !isImg) return;
+              if (found.some(f => f.el.contains(el) && !isImg)) return;
+              const r = el.getBoundingClientRect();
+              if (!r.width || !r.height) return;
+              const tag = el.tagName, cls = el.className && el.className.toString ? el.className.toString() : "";
+              const hasText = (el.textContent || "").trim().length > 0;
+              const isCard = /rounded-(2xl|3xl)/.test(cls);
+              if (isCard && r.height < 48) return;
+              if (!isImg && !isCard && !/^H[1-5]$|^P$|^BLOCKQUOTE$/.test(tag)) {
+                if (!hasText || r.height > 140) return;
+              }
+              if (isImg && (r.width < 24 || r.height < 24)) return;
+              found.push({ el, r, isImg, isCard, inCard: !!parentTarget, sec });
+            });
+          });
+          // Bersihkan elemen yang terbungkus elemen lain di daftar (kecuali gambar)
+          const list = found.filter(f => f.isImg || !found.some(o => o !== f && !o.isImg && o.el.contains(f.el)));
+          const counters = new Map();
+          list.forEach(f => {
+            let type = "up";
+            if (f.isImg) type = f.inCard ? "zoom-in" : "zoom";
+            else if (f.isCard) type = "card";
+            const cx = f.r.left + f.r.width / 2;
+            if (vw >= 1024 && !f.inCard && f.r.width < vw * 0.62 && !/^H[1-5]$/.test(f.el.tagName)) {
+              if (cx < vw * 0.38) type = f.isImg ? "left" : (f.isCard ? "left" : type === "up" ? "left" : type);
+              else if (cx > vw * 0.62) type = f.isImg ? "right" : (f.isCard ? "right" : type === "up" ? "right" : type);
+            }
+            const key = f.el.parentElement;
+            const n = counters.get(key) || 0;
+            counters.set(key, n + 1);
+            const base = f.sec.id === "home" ? 160 : 0;
+            f.el.style.setProperty("--rv-d", (base + Math.min(n, 6) * 90) + "ms");
+            f.el.setAttribute("data-rv", type);
+          });
+          list.forEach(f => { pending.add(f.el); io.observe(f.el); });
+        }
+
+        try {
+          scan();
+          document.documentElement.classList.add("rv-on");
+        } catch (e) { console.warn("Animasi tidak aktif:", e); return; }
+
+        window.addEventListener("scroll", () => requestAnimationFrame(flushAbove), { passive: true });
+
+        // Pindai ulang saat konten dinamis (proyek, keahlian dari Google Sheets) selesai dirender
+        let timer = null;
+        new MutationObserver(() => {
+          clearTimeout(timer);
+          timer = setTimeout(() => { try { scan(); } catch (e) {} }, 120);
+        }).observe(root, { childList: true, subtree: true });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+    })();
+
     // 6. TOGGLE MOBILE MENU
     function toggleMobileMenu() {
       const nav = document.getElementById("mobile-nav");
       const icon = document.getElementById("mobile-menu-icon");
+      const header = document.getElementById("site-header");
+      const btn = document.getElementById("mobile-menu-btn");
       if (nav.classList.contains("hidden")) {
         nav.classList.remove("hidden");
         icon.className = "fa-solid fa-xmark text-lg";
@@ -3592,6 +3840,9 @@
         nav.classList.add("hidden");
         icon.className = "fa-solid fa-bars text-lg";
       }
+      const isOpen = !nav.classList.contains("hidden");
+      if (header) header.classList.toggle("menu-open", isOpen);
+      if (btn) btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
     }
 
     // MODAL SUKSES PENGIRIMAN PESAN KONSULTASI K3 (PROFESIONAL POPUP)
